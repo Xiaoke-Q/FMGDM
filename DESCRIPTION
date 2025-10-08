@@ -1,13 +1,13 @@
 Package: FMGDM
 Type: Package
 Title: What the Package Does in One 'Title Case' Line
-Version: 1.0
-Date: 2022-12-04
-Author: Your Name
-Maintainer: Your Name <your@email.com>
-Description: One paragraph description of what the package does as
-       one or more full sentences.
+Version: 0.0.0-rough
+Date: 2023-12-31
+Author: Xiaoke Qin
+Maintainer: Xiaoke Qin <Xiaoke.Qin@umanitoba.ca>
+Description: Finite mixture of generalized Dirichlet-multinomial distributions
 License: GPL (>= 2)
 Imports: Rcpp (>= 1.0.9)
 LinkingTo: Rcpp
+
 
