@@ -1,0 +1,9 @@
+.Rhistory
+.RData
+.Rproj.user/
+*.o
+*.so
+*.dll
+*.tar.gz
+*.Rcheck/
+benchmark-results/

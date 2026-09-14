@@ -1,14 +1,14 @@
 Package: FMGDM
 Type: Package
-Title: Finite Mixture of Generalized Dirichlet-multinomial Distributions
-Version: 0.0.0-rough
-Date: 2023-12-31
-Author: Xiaoke Qin
-Maintainer: Xiaoke Qin <Xiaoke.Qin@umanitoba.ca>
-Description: Finite mixture of generalized Dirichlet-multinomial distributions
+Title: Finite Mixtures of Generalized Dirichlet-Multinomial Distributions
+Version: 0.1.0
+Authors@R: person("Xiaoke", "Qin", email = "Xiaoke.Qin@umanitoba.ca", role = c("aut", "cre"))
+Description: Fits finite mixtures of generalized Dirichlet-multinomial
+    distributions with EM and minorization-maximization updates. Includes
+    simulation, greedy category-order search, and parallel candidate fitting.
 License: GPL (>= 2)
-Imports: Rcpp (>= 1.0.9)
+Encoding: UTF-8
+Imports: Rcpp (>= 1.0.9), stats, parallel
 LinkingTo: Rcpp
-
-
-
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3

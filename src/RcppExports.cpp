@@ -10,16 +10,67 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// prepare_counts
+List prepare_counts(NumericMatrix y);
+RcppExport SEXP _FMGDM_prepare_counts(SEXP ySEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type y(ySEXP);
+    rcpp_result_gen = Rcpp::wrap(prepare_counts(y));
+    return rcpp_result_gen;
+END_RCPP
+}
+// histogramRS
+List histogramRS(NumericMatrix y, NumericMatrix tail, NumericMatrix omega);
+RcppExport SEXP _FMGDM_histogramRS(SEXP ySEXP, SEXP tailSEXP, SEXP omegaSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type y(ySEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type tail(tailSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type omega(omegaSEXP);
+    rcpp_result_gen = Rcpp::wrap(histogramRS(y, tail, omega));
+    return rcpp_result_gen;
+END_RCPP
+}
+// log_gdm_cached
+NumericMatrix log_gdm_cached(NumericMatrix y, NumericMatrix tail, NumericVector constant, NumericMatrix alpha, NumericMatrix beta);
+RcppExport SEXP _FMGDM_log_gdm_cached(SEXP ySEXP, SEXP tailSEXP, SEXP constantSEXP, SEXP alphaSEXP, SEXP betaSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type y(ySEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type tail(tailSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type constant(constantSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type beta(betaSEXP);
+    rcpp_result_gen = Rcpp::wrap(log_gdm_cached(y, tail, constant, alpha, beta));
+    return rcpp_result_gen;
+END_RCPP
+}
+// normalize_log_weights
+List normalize_log_weights(NumericMatrix logf, NumericVector pi);
+RcppExport SEXP _FMGDM_normalize_log_weights(SEXP logfSEXP, SEXP piSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type logf(logfSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pi(piSEXP);
+    rcpp_result_gen = Rcpp::wrap(normalize_log_weights(logf, pi));
+    return rcpp_result_gen;
+END_RCPP
+}
 // rcpp_update
-NumericVector rcpp_update(double mu_gj, double nu_gj, int sumR, int sumS, NumericVector R, NumericVector S1, NumericVector S2, NumericVector l1, NumericVector l2, NumericVector l3, int max_iters, int min_iters, double eps);
-RcppExport SEXP _Cppackage_rcpp_update(SEXP mu_gjSEXP, SEXP nu_gjSEXP, SEXP sumRSEXP, SEXP sumSSEXP, SEXP RSEXP, SEXP S1SEXP, SEXP S2SEXP, SEXP l1SEXP, SEXP l2SEXP, SEXP l3SEXP, SEXP max_itersSEXP, SEXP min_itersSEXP, SEXP epsSEXP) {
+NumericVector rcpp_update(double mu_gj, double nu_gj, double sumR, double sumS, NumericVector R, NumericVector S1, NumericVector S2, NumericVector l1, NumericVector l2, NumericVector l3, int max_iters, int min_iters, double eps);
+RcppExport SEXP _FMGDM_rcpp_update(SEXP mu_gjSEXP, SEXP nu_gjSEXP, SEXP sumRSEXP, SEXP sumSSEXP, SEXP RSEXP, SEXP S1SEXP, SEXP S2SEXP, SEXP l1SEXP, SEXP l2SEXP, SEXP l3SEXP, SEXP max_itersSEXP, SEXP min_itersSEXP, SEXP epsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< double >::type mu_gj(mu_gjSEXP);
     Rcpp::traits::input_parameter< double >::type nu_gj(nu_gjSEXP);
-    Rcpp::traits::input_parameter< int >::type sumR(sumRSEXP);
-    Rcpp::traits::input_parameter< int >::type sumS(sumSSEXP);
+    Rcpp::traits::input_parameter< double >::type sumR(sumRSEXP);
+    Rcpp::traits::input_parameter< double >::type sumS(sumSSEXP);
     Rcpp::traits::input_parameter< NumericVector >::type R(RSEXP);
     Rcpp::traits::input_parameter< NumericVector >::type S1(S1SEXP);
     Rcpp::traits::input_parameter< NumericVector >::type S2(S2SEXP);
@@ -34,16 +85,16 @@ BEGIN_RCPP
 END_RCPP
 }
 // MinorMax
-List MinorMax(const IntegerVector max_col_revcumcount, const IntegerVector max_col_count, NumericMatrix mu, NumericMatrix nu, const NumericMatrix omega, List R, List S, int min_iters, int max_iters, double eps);
-RcppExport SEXP _Cppackage_MinorMax(SEXP max_col_revcumcountSEXP, SEXP max_col_countSEXP, SEXP muSEXP, SEXP nuSEXP, SEXP omegaSEXP, SEXP RSEXP, SEXP SSEXP, SEXP min_itersSEXP, SEXP max_itersSEXP, SEXP epsSEXP) {
+List MinorMax(IntegerVector max_col_revcumcount, IntegerVector max_col_count, NumericMatrix mu, NumericMatrix nu, NumericMatrix omega, List R, List S, int min_iters, int max_iters, double eps);
+RcppExport SEXP _FMGDM_MinorMax(SEXP max_col_revcumcountSEXP, SEXP max_col_countSEXP, SEXP muSEXP, SEXP nuSEXP, SEXP omegaSEXP, SEXP RSEXP, SEXP SSEXP, SEXP min_itersSEXP, SEXP max_itersSEXP, SEXP epsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const IntegerVector >::type max_col_revcumcount(max_col_revcumcountSEXP);
-    Rcpp::traits::input_parameter< const IntegerVector >::type max_col_count(max_col_countSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type max_col_revcumcount(max_col_revcumcountSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type max_col_count(max_col_countSEXP);
     Rcpp::traits::input_parameter< NumericMatrix >::type mu(muSEXP);
     Rcpp::traits::input_parameter< NumericMatrix >::type nu(nuSEXP);
-    Rcpp::traits::input_parameter< const NumericMatrix >::type omega(omegaSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type omega(omegaSEXP);
     Rcpp::traits::input_parameter< List >::type R(RSEXP);
     Rcpp::traits::input_parameter< List >::type S(SSEXP);
     Rcpp::traits::input_parameter< int >::type min_iters(min_itersSEXP);
@@ -54,29 +105,33 @@ BEGIN_RCPP
 END_RCPP
 }
 // updateRS
-List updateRS(const int G, const int taxa, const NumericMatrix omega, const List s, const List r);
-RcppExport SEXP _Cppackage_updateRS(SEXP GSEXP, SEXP taxaSEXP, SEXP omegaSEXP, SEXP sSEXP, SEXP rSEXP) {
+List updateRS(int G, int taxa, NumericMatrix omega, List s, List r);
+RcppExport SEXP _FMGDM_updateRS(SEXP GSEXP, SEXP taxaSEXP, SEXP omegaSEXP, SEXP sSEXP, SEXP rSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const int >::type G(GSEXP);
-    Rcpp::traits::input_parameter< const int >::type taxa(taxaSEXP);
-    Rcpp::traits::input_parameter< const NumericMatrix >::type omega(omegaSEXP);
-    Rcpp::traits::input_parameter< const List >::type s(sSEXP);
-    Rcpp::traits::input_parameter< const List >::type r(rSEXP);
+    Rcpp::traits::input_parameter< int >::type G(GSEXP);
+    Rcpp::traits::input_parameter< int >::type taxa(taxaSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type omega(omegaSEXP);
+    Rcpp::traits::input_parameter< List >::type s(sSEXP);
+    Rcpp::traits::input_parameter< List >::type r(rSEXP);
     rcpp_result_gen = Rcpp::wrap(updateRS(G, taxa, omega, s, r));
     return rcpp_result_gen;
 END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_Cppackage_rcpp_update", (DL_FUNC) &_Cppackage_rcpp_update, 13},
-    {"_Cppackage_MinorMax", (DL_FUNC) &_Cppackage_MinorMax, 10},
-    {"_Cppackage_updateRS", (DL_FUNC) &_Cppackage_updateRS, 5},
+    {"_FMGDM_prepare_counts", (DL_FUNC) &_FMGDM_prepare_counts, 1},
+    {"_FMGDM_histogramRS", (DL_FUNC) &_FMGDM_histogramRS, 3},
+    {"_FMGDM_log_gdm_cached", (DL_FUNC) &_FMGDM_log_gdm_cached, 5},
+    {"_FMGDM_normalize_log_weights", (DL_FUNC) &_FMGDM_normalize_log_weights, 2},
+    {"_FMGDM_rcpp_update", (DL_FUNC) &_FMGDM_rcpp_update, 13},
+    {"_FMGDM_MinorMax", (DL_FUNC) &_FMGDM_MinorMax, 10},
+    {"_FMGDM_updateRS", (DL_FUNC) &_FMGDM_updateRS, 5},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_Cppackage(DllInfo *dll) {
+RcppExport void R_init_FMGDM(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }

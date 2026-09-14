@@ -1,0 +1,6 @@
+^\.git$
+^\.gitignore$
+^\.github$
+^benchmarks$
+^benchmark-results$
+^PERFORMANCE\.md$
